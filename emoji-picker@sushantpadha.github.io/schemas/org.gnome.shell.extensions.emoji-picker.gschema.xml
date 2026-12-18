@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.emoji-picker.InsertMethod">
+    <value nick="auto" value="0"/>
+    <value nick="commit" value="1"/>
+    <value nick="paste" value="2"/>
+    <value nick="copy" value="3"/>
+  </enum>
+  <schema id="org.gnome.shell.extensions.emoji-picker"
+          path="/org/gnome/shell/extensions/emoji-picker/">
+    <key name="toggle-picker" type="as">
+      <default><![CDATA[['<Super>period']]]></default>
+      <summary>Shortcut that opens and closes the picker</summary>
+    </key>
+    <key name="insert-method" enum="org.gnome.shell.extensions.emoji-picker.InsertMethod">
+      <default>'auto'</default>
+      <summary>How the picked emoji reaches the app</summary>
+      <description>auto: type it through the input method where the app supports it (Wayland apps), otherwise paste. commit: always type through the input method. paste: clipboard + Ctrl+V. copy: only copy to the clipboard.</description>
+    </key>
+    <key name="restore-clipboard" type="b">
+      <default>true</default>
+      <summary>Put the previous clipboard text back after pasting</summary>
+    </key>
+    <key name="skin-tone" type="i">
+      <range min="0" max="5"/>
+      <default>0</default>
+      <summary>Skin tone for emoji that have one (0 = default yellow, 1 = light … 5 = dark)</summary>
+    </key>
+    <key name="recent-emoji" type="as">
+      <default>[]</default>
+      <summary>Recently used emoji, newest first</summary>
+    </key>
+  </schema>
+</schemalist>

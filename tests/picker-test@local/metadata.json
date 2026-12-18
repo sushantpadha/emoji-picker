@@ -1,0 +1,1 @@
+{"uuid": "picker-test@local", "name": "Emoji picker test driver", "description": "Drives the emoji picker in a headless Shell.", "shell-version": ["46"]}

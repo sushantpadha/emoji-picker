@@ -1,0 +1,8 @@
+{
+  "uuid": "emoji-picker@sushantpadha.github.io",
+  "name": "Emoji Picker",
+  "description": "A fast, keyboard-first emoji picker. Press the shortcut (Super+. by default), type to search, Enter to type the emoji into the focused app.",
+  "shell-version": ["46"],
+  "settings-schema": "org.gnome.shell.extensions.emoji-picker",
+  "version-name": "0.1.0"
+}
