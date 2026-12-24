@@ -1,8 +1,8 @@
 # Emoji Picker (GNOME Shell extension)
 
-A keyboard-first emoji picker that lives inside GNOME Shell. Press
-**Super+.**, type a few letters, press **Enter**, and the emoji is typed
-into the app you were in.
+A keyboard-first emoji picker for GNOME Shell. After setup, press
+**Super+B**, search for an emoji, and press **Enter** to insert it into
+the focused app.
 
 ![screenshot](docs/screenshot.png)
 
@@ -10,9 +10,26 @@ Built for Ubuntu 24.04 (GNOME 46). Works on Wayland and Xorg.
 
 ## Install
 
+Download the ZIP from [release v0.1.0](https://github.com/sushantpadha/emoji-picker/releases/tag/v0.1.0).
+Run this from the download directory.
+
 ```sh
-make install          # packs and installs into ~/.local/share/gnome-shell/extensions
-# log out and back in (Wayland), or Alt+F2 → r (Xorg)
+gnome-extensions install emoji-picker@sushantpadha.github.io.shell-extension.zip
+```
+
+To install from a checkout instead, run `make install` from the repo root.
+
+Set Super+B, then log out and back in on Wayland. On Xorg, press
+**Alt+F2**, type `r`, and press **Enter**.
+
+```sh
+gsettings --schemadir "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/emoji-picker@sushantpadha.github.io/schemas" \
+  set org.gnome.shell.extensions.emoji-picker toggle-picker "['<Super>b']"
+```
+
+Enable the extension after the session reloads.
+
+```sh
 gnome-extensions enable emoji-picker@sushantpadha.github.io
 ```
 
@@ -32,18 +49,6 @@ gnome-extensions enable emoji-picker@sushantpadha.github.io
 | Esc, click outside, the shortcut again | close |
 
 It opens on "Recently used" once you have picked something.
-
-## Using Super+V instead
-
-Super+V opens the notification list by default (so does Super+M). To move it:
-
-```sh
-gsettings set org.gnome.shell.keybindings toggle-message-tray "['<Super>m']"
-gsettings --schemadir ~/.local/share/gnome-shell/extensions/emoji-picker@sushantpadha.github.io/schemas \
-  set org.gnome.shell.extensions.emoji-picker toggle-picker "['<Super>v']"
-```
-
-Or set the shortcut in the preferences window.
 
 ## How the emoji gets into the app
 
