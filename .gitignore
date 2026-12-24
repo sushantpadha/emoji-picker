@@ -2,3 +2,4 @@ dist/
 */schemas/gschemas.compiled
 node_modules/
 *.bundle
+.agents/memory/local/
